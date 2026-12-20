@@ -281,7 +281,7 @@
         }
 
         /* =========================================================
-           LỜI CHÚC BÍ MẬT TỪ QUẢ CHÂU MÀU HỒNG ("Mau ăn chóng lớn")
+           LỜI CHÚC BÍ MẬT TỪ QUẢ CHÂU MÀU HỒNG ("marry chrismasss heheh")
            ========================================================= */
         #pink-wish-overlay {
             position: fixed;
@@ -302,6 +302,7 @@
 
         .pink-wish-card {
             position: relative;
+            max-width: 92vw;
             padding: 18px 38px;
             border-radius: 999px;
             background: linear-gradient(135deg, rgba(66, 16, 44, 0.62), rgba(24, 14, 38, 0.68));
@@ -318,7 +319,7 @@
 
         .pink-wish-text {
             font-family: 'Dancing Script', cursive;
-            font-size: clamp(2rem, 5.2vw, 3.3rem);
+            font-size: clamp(1.65rem, 5vw, 3.2rem);
             font-weight: 700;
             background: linear-gradient(180deg, #fff5f9 0%, #ffc2dc 55%, #ff85b8 100%);
             -webkit-background-clip: text;
@@ -474,7 +475,7 @@
                 bottom: 96px;
             }
             .pink-wish-card {
-                padding: 14px 26px;
+                padding: 14px 24px;
             }
         }
     </style>
@@ -517,7 +518,7 @@
     <div id="pink-wish-overlay" aria-live="polite">
         <div class="pink-wish-card">
             <div class="pink-wish-sparkles"></div>
-            <div class="pink-wish-text">Mau ăn chóng lớn</div>
+            <div class="pink-wish-text">marry chrismasss heheh</div>
         </div>
     </div>
 
@@ -602,11 +603,15 @@
          * =========================================================================
          */
         const CONFIG = {
-    secretPhrases: [
-        "tklnewbie"
-    ]
-};
-
+            secretPhrases: [
+                "tklnoob",
+                "tkl noob",
+                "tê ca lờ noob",
+                "tê ka lờ noob",
+                "tê ca lờ núp",
+                "tê ka lờ núp"
+            ]
+        };
 
         /**
          * =========================================================================
@@ -615,7 +620,7 @@
          */
         function normalizeVietnamesePhrase(text) {
             if (!text) return '';
-            let s = text
+            return text
                 .toLowerCase()
                 .normalize('NFD')
                 .replace(/[\u0300-\u036f]/g, '')
@@ -623,19 +628,22 @@
                 .replace(/[.,!?;:'"()\-–—]/g, ' ')
                 .replace(/\s+/g, ' ')
                 .trim();
-
-            // Chuẩn hóa số "6" <-> "sau" và từ viết tắt phổ biến "ko"/"k" -> "khong"
-            s = s.replace(/\bsau\b/g, '6');
-            s = s.replace(/\b(ko|k)\b/g, 'khong');
-            return s.replace(/\s+/g, ' ').trim();
         }
 
         function checkSecretPassphrase(spokenText) {
             const normSpoken = normalizeVietnamesePhrase(spokenText);
             if (!normSpoken) return false;
+            const compactSpoken = normSpoken.replace(/\s+/g, '');
+
             return CONFIG.secretPhrases.some(phrase => {
                 const normTarget = normalizeVietnamesePhrase(phrase);
-                return normSpoken === normTarget || normSpoken.includes(normTarget);
+                const compactTarget = normTarget.replace(/\s+/g, '');
+                return (
+                    normSpoken === normTarget ||
+                    normSpoken.includes(normTarget) ||
+                    compactSpoken === compactTarget ||
+                    compactSpoken.includes(compactTarget)
+                );
             });
         }
 
@@ -2490,7 +2498,7 @@
             ornamentNodes.push(orb);
         }
 
-        // 7. QUẢ CHÂU MÀU HỒNG DUY NHẤT (EASTER EGG: "Mau ăn chóng lớn")
+        // 7. QUẢ CHÂU MÀU HỒNG DUY NHẤT (EASTER EGG: "marry chrismasss heheh")
         const pinkHNorm = 0.44;
         const pinkAngle = 0.52; // Phía trước bên phải, hài hòa và dễ nhìn thấy
         const pinkR = Math.pow(1.0 - pinkHNorm * 0.92, 0.92) * TREE_MAX_R * 0.98 + 0.14;
@@ -3324,7 +3332,7 @@
                 starCore2.rotation.x = -elapsed * 0.5;
                 starHaloPlane.lookAt(camera.position);
 
-                // KIỂM TRA PHÓNG TO QUẢ CHÂU MÀU HỒNG ("Mau ăn chóng lớn")
+                // KIỂM TRA PHÓNG TO QUẢ CHÂU MÀU HỒNG ("marry chrismasss heheh")
                 if (igniteProgress > 0.7) {
                     pinkOrnamentGroup.getWorldPosition(pinkWorldPos);
                     const distToPink = camera.position.distanceTo(pinkWorldPos);
